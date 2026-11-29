@@ -1,6 +1,6 @@
 FROM pipelinecomponents/base-entrypoint:0.5.0 as entrypoint
 
-FROM node:24.22.3-alpine
+FROM node:26.13.1-alpine
 COPY --from=entrypoint /entrypoint.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 ENV DEFAULTCMD mdspell
@@ -14,7 +14,7 @@ COPY app /app/
 
 # Node
 ENV PATH "$PATH:/app/node_modules/.bin/"
-RUN yarn install --frozen-lockfile && yarn cache clean
+RUN npm ci --no-cache
 
 WORKDIR /code/
 
