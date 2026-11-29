@@ -14,7 +14,7 @@ COPY app /app/
 
 # Node
 ENV PATH "$PATH:/app/node_modules/.bin/"
-RUN yarn install --frozen-lockfile && yarn cache clean
+RUN npm ci --no-cache
 
 WORKDIR /code/
 
